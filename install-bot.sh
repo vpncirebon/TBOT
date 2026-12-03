@@ -54,7 +54,6 @@ echo ""
 
 read -rp " Bot Token      : " BOT_TOKEN < /dev/tty
 read -rp " Owner ID       : " OWNER_ID < /dev/tty
-read -rp " Base url       : " https://v1-gateway.autogopay.site < /dev/tty
 read -rp " API Key.       : " API_KEY < /dev/tty
 read -rp " Bot Name       : " BOT_NAME < /dev/tty
 
