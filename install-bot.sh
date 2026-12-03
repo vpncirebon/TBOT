@@ -47,26 +47,21 @@ read -rp " Bot Token      : " BOT_TOKEN < /dev/tty
 read -rp " Owner ID       : " OWNER_ID < /dev/tty
 read -rp " API Key.       : " API_KEY < /dev/tty
 read -rp " Bot Name       : " BOT_NAME < /dev/tty
-
 if [[ -z "$BOT_TOKEN" || -z "$OWNER_ID" ]]; then
     echo -e "\n${RED}✖ Bot Token dan Owner ID wajib diisi!${NC}"
     exit 1
 fi
-
 echo ""
 echo -e " ${GREEN}✔${NC} ${WHITE}Konfigurasi diterima. Memulai instalasi...${NC}"
 echo ""
 sleep 1
-
 # ========================================
 # INSTALL BASE
 # ========================================
 run_step "Updating package repository"
 apt update -y &> /dev/null
-
 run_step "Installing required dependencies"
 apt install -y unzip wget curl openssl jq &> /dev/null
-
 run_step "Removing previous Node.js installation"
 apt purge -y nodejs npm &> /dev/null || true
 rm -rf /usr/lib/node_modules ~/.npm /usr/bin/node /usr/bin/npm &> /dev/null || true
@@ -74,7 +69,6 @@ rm -rf /usr/lib/node_modules ~/.npm /usr/bin/node /usr/bin/npm &> /dev/null || t
 run_step "Installing Node.js v20"
 curl -fsSL https://deb.nodesource.com/setup_20.x | bash - &> /dev/null
 apt install -y nodejs &> /dev/null
-
 # ========================================
 # DOWNLOAD BOT
 # ========================================
@@ -85,12 +79,10 @@ if [[ ! -f "bot.zip" ]]; then
     echo -e "${RED}✖ Failed to download bot package${NC}"
     exit 1
 fi
-
 run_step "Extracting bot files"
 rm -rf /tmp/bot_EXTRACT
 mkdir -p /tmp/bot_EXTRACT
 unzip -o bot.zip -d /tmp/bot_EXTRACT &> /dev/null
-
 BOT_FOLDER=$(find /tmp/bot_EXTRACT -maxdepth 1 -type d ! -name "*EXTRACT" | head -n 1)
 [[ -z "$BOT_FOLDER" ]] && { echo -e "${RED}✖ Bot folder not found${NC}"; exit 1; }
 
@@ -98,7 +90,6 @@ run_step "Deploying bot to system"
 rm -rf /root/bot
 mv "$BOT_FOLDER" /root/bot
 chmod +x /root/bot/shell_script/* 2>/dev/null || true
-
 # ========================================
 # DETECT BOT IP
 # ========================================
