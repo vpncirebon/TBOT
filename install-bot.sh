@@ -1,15 +1,12 @@
 #!/bin/bash
-
 reset_ui() {    
     tput cup 0 0 && printf "\033c"    
     printf "\033[H"
     sleep 0.05
     tput clear    
 }
-
 set -e
 reset_ui
-
 NC='\e[0m'
 WHITE='\033[1;97m'
 CYAN='\033[38;5;51m'
@@ -18,12 +15,10 @@ GREEN='\033[38;5;82m'
 RED='\033[38;5;196m'
 YELLOW='\033[38;5;226m'
 DIM='\033[2m'
-
 run_step() {
     local text="$1"
     local spin='|/-\'
     local i=0
-
     tput civis
     for ((j=0; j<14; j++)); do
         i=$(( (i+1) %4 ))
@@ -31,11 +26,9 @@ run_step() {
         "${spin:$i:1}" "$text"
         sleep 0.12
     done
-
     printf "\r ${GREEN}✔${NC} ${WHITE}%-50s${NC}\n" "$text"
     tput cnorm
 }
-
 # ========================================
 # HEADER
 # ========================================
@@ -43,7 +36,6 @@ echo -e "${CYAN_SOFT}━━━━━━━━━━━━━━━━━━━�
 echo -e "${WHITE}     TELEGRAM BOT + VPS API INSTALLER${NC}"
 echo -e "${CYAN_SOFT}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
-
 # ========================================
 # USER INPUT DULU (semua di awal)
 # ========================================
@@ -51,7 +43,6 @@ echo -e "${CYAN_SOFT}━━━━━━━━━━━━━━━━━━━�
 echo -e "${WHITE}             BOT CONFIGURATION${NC}"
 echo -e "${CYAN_SOFT}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
-
 read -rp " Bot Token      : " BOT_TOKEN < /dev/tty
 read -rp " Owner ID       : " OWNER_ID < /dev/tty
 read -rp " API Key.       : " API_KEY < /dev/tty
