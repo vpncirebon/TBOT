@@ -45,7 +45,6 @@ echo -e "${CYAN_SOFT}━━━━━━━━━━━━━━━━━━━�
 echo ""
 read -rp " Bot Token      : " BOT_TOKEN < /dev/tty
 read -rp " Owner ID       : " OWNER_ID < /dev/tty
-read -rp " API Key.       : " API_KEY < /dev/tty
 read -rp " Bot Name       : " BOT_NAME < /dev/tty
 if [[ -z "$BOT_TOKEN" || -z "$OWNER_ID" ]]; then
     echo -e "\n${RED}✖ Bot Token dan Owner ID wajib diisi!${NC}"
@@ -65,7 +64,6 @@ apt install -y unzip wget curl openssl jq &> /dev/null
 run_step "Removing previous Node.js installation"
 apt purge -y nodejs npm &> /dev/null || true
 rm -rf /usr/lib/node_modules ~/.npm /usr/bin/node /usr/bin/npm &> /dev/null || true
-
 run_step "Installing Node.js v20"
 curl -fsSL https://deb.nodesource.com/setup_20.x | bash - &> /dev/null
 apt install -y nodejs &> /dev/null
