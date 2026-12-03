@@ -54,8 +54,8 @@ echo ""
 
 read -rp " Bot Token      : " BOT_TOKEN < /dev/tty
 read -rp " Owner ID       : " OWNER_ID < /dev/tty
-read -rp " Pakasir Slug   : " PAKASIR_SLUG < /dev/tty
-read -rp " Pakasir API Key: " PAKASIR_API_KEY < /dev/tty
+read -rp " Base url       : " https://v1-gateway.autogopay.site < /dev/tty
+read -rp " API Key.       : " API_KEY < /dev/tty
 read -rp " Bot Name       : " BOT_NAME < /dev/tty
 
 if [[ -z "$BOT_TOKEN" || -z "$OWNER_ID" ]]; then
@@ -130,7 +130,7 @@ const data = {
   bot_name: process.argv[5]
 };
 fs.writeFileSync('/root/bot/data/.avars.json', JSON.stringify(data, null, 2));
-" "$BOT_TOKEN" "$OWNER_ID" "$PAKASIR_SLUG" "$PAKASIR_API_KEY" "$BOT_NAME"
+" "$BOT_TOKEN" "$OWNER_ID" "API_KEY" "$BOT_NAME"
 
 run_step "Configuring empty server list"
 cat > /root/bot/data/server.js << 'SRVEOF'
@@ -208,9 +208,6 @@ BOT TOKEN     : $BOT_TOKEN
 OWNER ID      : $OWNER_ID
 BOT NAME      : $BOT_NAME
 BOT IP        : $BOT_IP
-
-PAKASIR SLUG  : $PAKASIR_SLUG
-PAKASIR API   : $PAKASIR_API_KEY
 
 ============================================
   SIMPAN FILE INI! /root/bot-credentials.txt
